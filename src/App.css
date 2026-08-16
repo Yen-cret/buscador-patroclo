@@ -181,4 +181,12 @@
     right: 0;
     border-right-color: var(--border);
   }
+  .card-stat {
+    background: white;
+    padding: 15px 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.1);
+    font-weight: bold;
 }
+}
+

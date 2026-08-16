@@ -1,123 +1,134 @@
 import { useState, useEffect } from 'react';
 
-export default function InventarioMongo(){
-    const [productos, setProductos] = useState([]);
-    const [cargando, setCargando] = useState(true);
-    const [error, setError] = useState(null);
+export default function InventarioMongo() {
+  const [reportes, setReportes] = useState([]);
+  const [cargando, setCargando] = useState(true);
+  const [error, setError] = useState(null);
 
-    const API_URL = "http://localhost:5000/api/productos"
+  const API_URL = 'http://localhost:5001/patroclo';
 
-    const obtenerProductos = async () => {
-        try {
-            const respuesta = await fetch(API_URL);
+  const obtenerReportes = async () => {
+    try {
+      const respuesta = await fetch(API_URL);
 
-            if (!respuesta.ok){
-                throw new Error("Fallo al conectar...");
-            }
+      if (!respuesta.ok) {
+        throw new Error('Fallo al conectar...');
+      }
 
-            const datosMongo = await respuesta.json();
-            setProductos(datosMongo);
-        } catch (error) {
-            setError(error.message);
-        } finally {
-            setCargando(false);
-        }
+      const datos = await respuesta.json();
+      setReportes(datos);
+    } catch (error) {
+      setError(error.message);
+    } finally {
+      setCargando(false);
     }
+  };
 
-    useEffect(()=>{
-        obtenerProductos();
-    }, []);
+  useEffect(() => {
+    obtenerReportes();
+  }, []);
 
-    const eliminarProducto = async (idMongo) => {
-        if (!window.confirm("¿Seguro quiere eliminar el producto?")) return;
+  const eliminarReporte = async (id) => {
+    if (!window.confirm('¿Seguro que deseas eliminar este reporte?')) return;
 
-        try {
-            const respuesta = await fetch(`${API_URL}/${idMongo}`, {
-                method: 'DELETE'
-            });
+    try {
+      const respuesta = await fetch(`${API_URL}/${id}`, {
+        method: 'DELETE'
+      });
 
-            if (respuesta.ok){
-                const nuevaLista = productos.filter((prod) => prod._id !== idMongo);
-                setProductos(nuevaLista);
-                alert("Producto eliminado correctamente");
-            } else {
-                alert("Error al eliminar");
-            }
-        } catch (error) {
-            console.error("Error en el servidor", error);
-        }
+      if (respuesta.ok) {
+        const nuevaLista = reportes.filter(
+          (reporte) => reporte.id !== id
+        );
+
+        setReportes(nuevaLista);
+
+        alert('Reporte eliminado correctamente');
+      }
+    } catch (error) {
+      console.error(error);
     }
+  };
 
-    const aumentarPrecio = async (idMongo, precioActual) => {
-        const nuevoPrecio = precioActual + 10;
+  if (cargando) {
+    return <h3>Consultando avistamientos...</h3>;
+  }
 
-        try {
-            const respuesta = await fetch(`${API_URL}/${idMongo}`, {
-                method: 'PUT',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({ precio: nuevoPrecio})
-            });
+  if (error) {
+    return <h3 style={{ color: 'red' }}>{error}</h3>;
+  }
 
-            if (respuesta.ok){
-                const listaActualizada = productos.map((prod)=>{
-                    if (prod._id === idMongo){
-                        return { ...prod, precio: nuevoPrecio}
-                    }
-                    return prod;
-                });
+  return (
+    <div
+      style={{
+        background: '#f8fafc',
+        padding: '20px',
+        borderRadius: '8px'
+      }}
+    >
+      <h2 style={{ color: 'black' }}>
+        🐔 Avistamientos Registrados
+      </h2>
 
-                setProductos(listaActualizada);
-            }
+      <ul
+        style={{
+          listStyle: 'none',
+          padding: '0'
+        }}
+      >
+        {reportes.map((reporte) => (
+          <li
+            key={reporte.id}
+            style={{
+              padding: '15px',
+              border: '1px solid #cbd5e1',
+              background: 'white',
+              marginBottom: '10px',
+              borderRadius: '12px',
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              boxShadow: '0 4px 10px rgba(0,0,0,0.08)'
+            }}
+          >
+            <div>
+              <strong
+                style={{
+                  fontSize: '1.1rem',
+                  color: '#0f172a'
+                }}
+              >
+                📍 {reporte.ubicacion}
+              </strong>
 
-        } catch (error) {
-            console.error("Error al actualizar:", error);
-        }
-    };
+              <p
+                style={{
+                  margin: '5px 0 0 0',
+                  color: '#10b981',
+                  fontWeight: 'bold'
+                }}
+              >
+                {reporte.descripcion}
+              </p>
+            </div>
 
-    if (cargando) return <h3>Consultando datos a la API</h3>;
-    if (error) return <h3 style={{color: 'red'}}>{error}</h3>;
-    
-    return (
-        <div style={{background: '#f8fafc', padding: '20px', borderRadius: '8px'}}>
-            <h2 style={{color: 'black'}}>Inventario desde Mongo</h2>
-            <ul style={{listStyle: 'none', padding: '0'}}>
-                {productos.map((prod)=>(
-                    <li key={prod._id || prod.id } style={{
-                        padding: '15px',
-                        border: '1px solid #cbd5e1',
-                        background: 'white',
-                        marginBottom: '10px',
-                        borderRadius: '5px',
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        alignItems: 'center'
-                    }}>
-                        <div>
-                            <strong style={{fontSize: '1.1rem', color: '#0f172a'}}>{prod.nombre}</strong>
-                            <p style={{ 
-                                margin: '5px 0 0 0',
-                                color: '#10b981',
-                                fontWeight: 'bold'
-                            }}>
-                                Precio: ${prod.precio}
-                            </p>
-                        </div>
-
-                        <div style={{display: 'flex', gap: '10px'}}>
-                            <button onClick={() => aumentarPrecio(prod._id, prod.precio)} 
-                                style={{background: '#eab308', color: 'white', border: 'none', padding: '8px 12px', cursor: 'pointer', fontWeight: 'bold'}}>
-                                ✏️ +%10
-                            </button>
-                            <button onClick={() => eliminarProducto(prod._id)}
-                                style={{ background: '#ef4444', color: 'white', border: 'none', padding: '8px 12px', cursor: 'pointer', fontWeight: 'bold'}}>
-                                🗑️ Borrar
-                            </button>
-                        </div>
-                    </li>
-                ))}
-            </ul>
-        </div>
-    );
+            <button
+              onClick={() => eliminarReporte(reporte.id)}
+              style={{
+                background: '#ef4444',
+                color: 'white',
+                border: 'none',
+                padding: '8px 12px',
+                cursor: 'pointer',
+                fontWeight: 'bold',
+                borderRadius: '5px'
+              }}
+            >
+              ❌ Eliminar
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
 }

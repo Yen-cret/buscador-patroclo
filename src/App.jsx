@@ -5,7 +5,6 @@ import NotFound from './pages/NotFound';
 import Productos from './pages/Productos';
 import UsuariosLista from './pages/UsuariosLista';
 import UsuarioDetalle from './pages/UsuarioDetalle';
-import Favoritos from './pages/Favoritos';
 import Login from './pages/Login';
 import Registro from './pages/Registro';
 import RutaProtegida from './components/RutaProtegida';
@@ -14,22 +13,42 @@ function App() {
   return (
     <Routes>
 
-      <Route path='/login' element={<Login />} />
-      <Route path='/registro' element={<Registro />} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/registro" element={<Registro />} />
 
       <Route element={<RutaProtegida />}>
         <Route path="/" element={<DashboardLayout />}>
-          <Route index element={<PanelGeneral />} />
-          <Route path="/productos" element={<Productos />} />
-          <Route path='/usuarios' element={<UsuariosLista />} />
-          <Route path='/usuario/:id' element={<UsuarioDetalle />} />
-          <Route path='/favoritos' element={<Favoritos />} />
+
+          <Route
+            index
+            element={<PanelGeneral />}
+          />
+
+          <Route
+            path="/productos"
+            element={<Productos />}
+          />
+
+          <Route
+            path="/usuarios"
+            element={<UsuariosLista />}
+          />
+
+          <Route
+            path="/usuario/:id"
+            element={<UsuarioDetalle />}
+          />
+
         </Route>
       </Route>
 
-      <Route path='*' element={<NotFound />} />
+      <Route
+        path="*"
+        element={<NotFound />}
+      />
+
     </Routes>
   );
-}
+};
 
 export default App;

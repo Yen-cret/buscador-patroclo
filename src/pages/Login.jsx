@@ -23,12 +23,12 @@ export default function Login(){
         <div style={{ display: 'flex', justifyContent: 'center', alignItems:'center', height: '100vh', background: '#f1f5f9' }}>
             <form onSubmit={manejarLogin} style={{ background: 'white', padding: '40px', borderRadius: '10px', boxShadow: '0 10px 25px rgba(0,0,0, 0.1)', width: '350px' }}>
 
-                <h2 style={{ textAlign: 'center', color: '#0f172a', marginBottom: '10px' }}>Iniciar Sesion</h2>
+                <h2 style={{ textAlign: 'center', color: '#0f172a', marginBottom: '10px' }}>🐔 Buscador de Patroclo</h2>
 
-                <p style={{ textAlign: 'center', color: '#64748b', marginBottom: '30px' }}>Ingresa a tu panel de administracion</p>
+                <p style={{ textAlign: 'center', color: '#64748b', marginBottom: '30px' }}>Ingresa para consultar los avistamientos de Patroclo</p>
 
                 <input type="text"
-                    placeholder="Correo Electronico"
+                    placeholder="Correo Investigador"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required
@@ -36,7 +36,7 @@ export default function Login(){
                 />
 
                 <input type="password" 
-                    placeholder="Contrasena"
+                    placeholder="Clave acceso "
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     required
@@ -44,7 +44,7 @@ export default function Login(){
                 />
 
                 <button type="submit" style={{ width: '100%', padding: '12px', background: '#3b82f6', color: 'white', border: 'none', borderRadius: '6px', fontWeight: 'bold', cursor: 'pointer', marginBottom: '15px' }}>
-                    Entrar al Sistema
+                    Buacar a Patroclo
                 </button>
                 <p style={{ textAlign: 'center', fontSize: '0.9rem', color: '#64748b' }}>No tienes cuenta? <Link to="/registro" style={{ color: '#3b82f6', textDecoration: 'none' }}>Registrate</Link></p>
             </form>

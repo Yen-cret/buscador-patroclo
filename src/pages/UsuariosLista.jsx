@@ -11,7 +11,7 @@ function UsuariosLista() {
 
     return (
         <div>
-            <h1>Lista de usuarios</h1>
+            <h1>Reportes de Patroclo</h1>
             <p>Pasando PROPS uno por uno</p>
             
             <div style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>

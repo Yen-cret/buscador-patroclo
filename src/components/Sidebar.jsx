@@ -4,36 +4,62 @@ import { useContext } from 'react';
 import { AuthContext } from '../context/AuthContext';
 
 function Sidebar() {
-    //const nombreAdmin = "Admin";
-    const { usuario, cerrarSesion } = useContext(AuthContext);
+
+    const { cerrarSesion } = useContext(AuthContext);
 
     return (
         <aside className="sidebar">
+
             <div className='sidebar-logo'>
-                <h2>Admin Pro</h2>
+                <h2>🐔 Patroclo</h2>
+                <p style={{
+                    color: '#94a3b8',
+                    fontSize: '12px',
+                    marginTop: '-10px'
+                }}>
+                    Sistema de Avistamientos
+                </p>
             </div>
+
             <nav className='sidebar-menu'>
-                <NavLink to="/" className={({isActive}) => isActive ? "menu-item activo" : "menu-item"} end>
-                    Panel General
+
+                <NavLink
+                    to="/"
+                    className={({ isActive }) =>
+                        isActive
+                            ? "menu-item activo"
+                            : "menu-item"
+                    }
+                    end
+                >
+                    🏠 Panel Principal
                 </NavLink>
-                { usuario.rol === "Administrador" && (
-                    <NavLink to="/usuarios" className={({isActive}) => isActive ? "menu-item activo" : "menu-item"} end>
-                    Usuario
-                    </NavLink>
-                )}
-                <NavLink to="/productos" className={({isActive}) => isActive ? "menu-item activo" : "menu-item"} end>
-                    Productos
+
+                <NavLink
+                    to="/productos"
+                    className={({ isActive }) =>
+                        isActive
+                            ? "menu-item activo"
+                            : "menu-item"
+                    }
+                >
+                    🐔 Avistamientos
                 </NavLink>
-                <NavLink to="/configuracion" className={({isActive}) => isActive ? "menu-item activo" : "menu-item"} end>
-                    Configuracion
-                </NavLink>
+
+
             </nav>
+
             <div className='sidebar-footer'>
-                <button className='btn-logout' onClick={cerrarSesion} style={{ background: usuario.conectado ? '#ef4444' : '#22c55e' }}>{usuario.conectado ? 'Cerrar sesion' : 'Iniciar Sesion'}</button>
+                <button
+                    className='btn-logout'
+                    onClick={cerrarSesion}
+                >
+                    🚪 Cerrar sesión
+                </button>
             </div>
+
         </aside>
     );
-
-}
+};
 
 export default Sidebar;

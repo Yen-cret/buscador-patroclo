@@ -1,0 +1,25 @@
+{
+  "patroclo": [
+    {
+      "id": "1",
+      "ubicacion": "Suba",
+      "descripcion": "Patroclo fue visto cerca del parque"
+    },
+    {
+      "id": "2",
+      "ubicacion": "Usaquén",
+      "descripcion": "Patroclo estaba caminando por la ciclovía"
+    },
+    {
+      "ubicacion": "chapinero ",
+      "descripcion": "sentado",
+      "id": "78OqlEB9UQg"
+    },
+    {
+      "ubicacion": "parque",
+      "descripcion": "no me acuerdo",
+      "id": "SV-MAEzagm4"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

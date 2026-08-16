@@ -12,7 +12,7 @@ export function AuthProvider({ children }){
 
     // 2. Función específica para INICIAR sesión
     const iniciarSesion = () => {
-        setUsuario({conectado: true, nombre: "Juan Perez", rol: "Administrador"});
+        setUsuario({conectado: true, nombre: "Yenifer ", rol: "Investigadora Patroclo"});
     };
 
     // 3. Función específica para CERRAR sesión
